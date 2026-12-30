@@ -57,7 +57,9 @@ section h2{font-size:clamp(38px,5.5vw,64px);margin:10px 0 12px}
 .gruppo + .gruppo{margin-top:44px}
 .gruppo h3{font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:13px;padding-bottom:12px;border-bottom:3px solid var(--nero)}
 .gruppo.oltre h3{color:var(--verde);border-color:var(--verde)}
-.numeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.numeri{display:grid;grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.numeri{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.numeri{grid-template-columns:1fr}}
 .numero{padding:24px 24px 26px 0;border-bottom:1px solid var(--linea)}
 .numero .val{font-weight:900;font-size:56px;line-height:1;letter-spacing:-.03em;color:var(--rosa)}
 .oltre .val{color:var(--verde)}
@@ -80,10 +82,10 @@ section h2{font-size:clamp(38px,5.5vw,64px);margin:10px 0 12px}
 .griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
 .card{border:2px solid var(--nero);background:var(--panna);display:flex;flex-direction:column}
 .card .testa{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px 0}
-.card .area{font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.card .area{font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;line-height:1.4}
 .tag{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;color:var(--panna)}
 .s-approvato{background:var(--verde)} .s-negoziato{background:var(--rosa)} .s-corso{background:var(--nero)}
-.s-campagna{background:#654D9B} .s-contro{background:#8a8a85}
+.s-campagna{background:#654D9B} .s-evento{background:#F2D44A;color:var(--nero)} .s-missione{background:transparent;color:var(--nero);border:2px solid var(--nero);padding:2px 6px}
 .card h3{font-weight:900;text-transform:uppercase;font-size:20px;line-height:1.05;padding:10px 20px 0}
 .card .ruolo{font-size:14px;font-weight:700;padding:6px 20px 0;color:var(--rosa)}
 .card p.sint{padding:10px 20px 18px;font-size:15.5px}
@@ -92,29 +94,9 @@ section h2{font-size:clamp(38px,5.5vw,64px);margin:10px 0 12px}
 .card summary::-webkit-details-marker{display:none}
 .card summary::after{content:"+";font-size:18px;line-height:1}
 .card details[open] summary::after{content:"–"}
-.card details ul{padding:0 20px 18px 38px;font-size:15px}
-.card details li{margin:5px 0}
-
-/* cronologia */
-.mesi{border-top:3px solid var(--nero)}
-.mese{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--linea)}
-.mese h3{font-weight:900;text-transform:uppercase;font-size:22px;letter-spacing:-.01em;color:var(--rosa)}
-.mese ul{list-style:none}
-.mese li{padding:3px 0}
-.mese li strong{font-weight:700}
-.mese li em{font-style:normal;opacity:.75}
-
-/* 2027 */
-.sguardo{background:var(--rosa);color:var(--panna);border:none}
-.sguardo .occhiello{color:var(--panna)}
-.priorita{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px;border-top:3px solid var(--panna);padding-top:22px;margin-top:8px}
-.priorita .n{font-weight:900;font-size:14px;letter-spacing:.1em;opacity:.8}
-.priorita h3{font-weight:900;text-transform:uppercase;font-size:21px;line-height:1.05;margin:6px 0 8px}
-.priorita p{font-size:15px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
-.btn{text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:14px;padding:15px 22px;border:2px solid var(--panna)}
-.btn.pieno{background:var(--panna);color:var(--rosa)}
-.btn:hover{background:var(--nero);border-color:var(--nero);color:var(--panna)}
+.card details .testo{padding:0 20px 18px;font-size:15px}
+.card details .link{display:inline-block;margin-top:12px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);text-decoration:none;border-bottom:2px solid var(--rosa)}
+.card details .link:hover{color:var(--nero);border-color:var(--nero)}
 
 footer{border-top:6px solid var(--verde);background:var(--rosa);color:var(--panna)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 28px;flex-wrap:wrap}
@@ -123,7 +105,6 @@ footer img{height:40px;display:block}
 
 @media (max-width:760px){
   nav{display:none}
-  .mese{grid-template-columns:1fr;gap:6px}
   .wrap{padding:0 20px}
 }
 </style>
@@ -140,15 +121,13 @@ footer img{height:40px;display:block}
       </div>
       <nav aria-label="Sezioni">
         <a href="#numeri">Numeri</a>
-        <a href="#dossier">Dossier</a>
-        <a href="#cronologia">Mese per mese</a>
-        <a href="#2027">2027</a>
+        <a href="#dossier">Dossier e campagne</a>
       </nav>
     </div>
     <div class="hero">
       <p class="occhiello">Report di fine anno</p>
       <h1 class="titolo">Il nostro<br><span>2026</span></h1>
-      <p>Un anno dentro e fuori il Parlamento europeo: per il lavoro dignitoso, il diritto alla casa, un'industria che cresce con i territori e più opportunità per le nuove generazioni.</p>
+      <p>Un anno dentro e oltre il Parlamento europeo, tra le persone e i territori, per il lavoro dignitoso, il diritto alla casa, la transizione ecologica e industriale, le nuove generazioni, la giustizia sociale e climatica.</p>
     </div>
   </div>
 </div>
@@ -165,30 +144,14 @@ footer img{height:40px;display:block}
 
   <section id="dossier">
     <div class="wrap">
-      <p class="occhiello">02 · Dossier e campagne</p>
+      <p class="occhiello">02 · Dossier, campagne, eventi</p>
       <h2 class="titolo">Le battaglie dell'anno</h2>
-      <p class="sotto">Scegli un tema. L'etichetta colorata dice a che punto siamo; apri "Approfondisci" per i dettagli.</p>
+      <p class="sotto">Scegli un tema. L'etichetta colorata dice di cosa si tratta e a che punto siamo; apri "Approfondisci" per i dettagli.</p>
       <div class="filtri" id="filtri" role="group" aria-label="Filtra per tema"></div>
             <div class="griglia" id="griglia"></div>
     </div>
   </section>
 
-  <section id="cronologia">
-    <div class="wrap">
-      <p class="occhiello">03 · Mese per mese</p>
-      <h2 class="titolo">Il 2026 in breve</h2>
-      <div class="mesi" id="mesi"></div>
-    </div>
-  </section>
-
-  <section id="2027" class="sguardo">
-    <div class="wrap">
-      <p class="occhiello">04 · Lo sguardo avanti</p>
-      <h2 class="titolo">Il 2027</h2>
-      <div class="priorita" id="priorita"></div>
-      <div class="cta" id="cta"></div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -207,121 +170,159 @@ footer img{height:40px;display:block}
 const DATI = {
   numeri: {
     dentro: [
-      { val: "13",   lab: "dossier come relatrice ombra", det: "In ITRE, EMPL, CULT, FEMM e sulla casa" },
-      { val: "60+",  lab: "domande alla Commissione europea", det: "Su lavoro, industria, casa e giovani" },
-      { val: "90+",  lab: "lettere alle istituzioni", det: "Tra cui quella sul Quality Jobs Act e sul Blocking Statute" },
-      { val: "700+", lab: "persone incontrate", det: "E 40 stakeholder: imprese, sindacati, società civile, enti locali" },
-      { val: "24",   lab: "interventi in plenaria", det: "" }
+      { val: "13",   lab: "file seguiti come relatrice ombra", det: "Nelle commissioni ITRE, CULT, EMPL e FEMM" },
+      { val: "60+",  lab: "domande alla Commissione europea", det: "Per evidenziare situazioni critiche in Italia e all'estero e chiedere il rispetto delle normative europee: tra le altre, sulle richieste per nuovi data center in Italia, sulla tutela degli enti europei dalle sanzioni estere e sull'attivazione del Blocking Statute" },
+      { val: "90+",  lab: "lettere alle diverse istituzioni", det: "Per sollevare problematicità e chiedere maggiore attenzione europea: tra le altre, molte sulla situazione dei diritti umani in Palestina e sulla tutela del diritto di protesta in UE e all'estero" },
+      { val: "700+", lab: "persone incontrate", det: "Persone in visita, enti locali, sindacati, imprese, think tank, associazioni e realtà della società civile" },
+      { val: "100+", lab: "stakeholder incontrati", det: "" },
+      { val: "24",   lab: "interventi in plenaria", det: "Su casa, energia, lavoro, diritti delle donne, Gaza e violenza di genere" }
     ],
     oltre: [
-      { val: "3",   lab: "missioni parlamentari", det: "Stati Uniti, Libano, Roma" },
-      { val: "142", lab: "persone in visita dall'Italia", det: "Delegazioni accolte al Parlamento europeo" },
-      { val: null,  lab: "eventi in Parlamento", det: "Tra cui Civil Disobedience, Feminist Futures e le giornate sulla casa" },
-      { val: null,  lab: "eventi sul territorio", det: "Tra cui il tour sulla casa, Too Hot to Work e la tavola rotonda di Milano" }
+      { val: "3",   lab: "missioni", det: "Negli Stati Uniti, in Libano, in Italia" },
+      { val: "6",   lab: "sopralluoghi sul territorio", det: "A fabbriche, impianti, porti e case popolari" },
+      { val: "15",  lab: "eventi in Parlamento", det: "Proiezioni di documentari, tra cui NAZA e Diaz, e conferenze sulla questione palestinese, sulle prospettive della lotta femminista, sulle sanzioni, sull'ECF e sulla casa" },
+      { val: "90+", lab: "eventi sul territorio", det: "Tra cui il tour per il diritto all'abitare con Ilaria Salis, gli incontri su Erasmus+ con Scomodo, Too Hot to Work con i lavoratori del nord Italia, Pain and Silence sulla salute femminile con Mélissa Camara e Power to Communities a Milano" },
+      { val: "150", lab: "persone in visita dall'Italia", det: "Delegazioni invitate a contribuire alle conferenze con le loro esperienze, e gruppi di giovani accompagnati alla scoperta delle istituzioni europee" }
     ]
   },
 
-  aree: { lavoro: "Lavoro", industria: "Industria ed energia", giovani: "Giovani e istruzione", casa: "Casa" },
+  /* temi: l'ordine qui è l'ordine dei filtri */
+  aree: {
+    lavoro:    "Lavoro",
+    industria: "Industria e energia",
+    giovani:   "Giovani e istruzione",
+    casa:      "Diritto all'abitare",
+    genere:    "Questioni di genere",
+    palestina: "Diritto internazionale e Palestina"
+  },
 
   stati: {
     approvato: "Approvato",
     negoziato: "In negoziato",
     corso:     "In corso",
     campagna:  "Campagna",
-    contro:    "Votato contro"
+    evento:    "Evento",
+    missione:  "Missione"
   },
 
+  /* aree: uno o più temi · link: facoltativo */
   dossier: [
-    { area: "lavoro", stato: "approvato", titolo: "Catene di subappalto",
-      ruolo: "Relatrice ombra · 12 febbraio",
-      sint: "<mark>Nessun lavoratore deve sparire</mark> dietro una catena di subappalti. Risoluzione approvata con 332 voti.",
-      punti: ["Più trasparenza nelle filiere e responsabilità delle imprese", "Strumenti contro il subappalto abusivo nei settori più esposti"] },
-    { area: "lavoro", stato: "approvato", titolo: "Care Society",
-      ruolo: "Relatrice ombra · 21 maggio",
-      sint: "Riconoscere il <mark>valore sociale ed economico della cura</mark> e superare il divario di genere.",
-      punti: ["Servizi di cura accessibili e di qualità", "Migliori condizioni per chi lavora nella cura"] },
-    { area: "lavoro", stato: "negoziato", titolo: "Tirocini di qualità",
-      ruolo: "Nei triloghi",
-      sint: "<mark>Stop ai tirocini fittizi</mark>: chi fa uno stage non è manodopera a basso costo.",
-      punti: ["Il trilogo sotto la Presidenza irlandese è stato rinviato: mancavano le condizioni per un accordo"] },
-    { area: "lavoro", stato: "approvato", titolo: "Formazione professionale",
-      ruolo: "Relatrice ombra · 21 ottobre",
-      sint: "La formazione professionale <mark>non è un percorso di serie B</mark>.",
-      punti: ["5 novembre: la Commissione presenta la Strategia europea per la formazione professionale 2026–2030"] },
-    { area: "lavoro", stato: "corso", titolo: "Quality Jobs Act",
-      ruolo: "Lettera a von der Leyen · 25 giugno",
-      sint: "Regole vincolanti per la qualità del lavoro, <mark>non un omnibus di deregolamentazione</mark>.",
-      punti: ["Intelligenza artificiale e gestione algoritmica", "Salute mentale e diritto alla disconnessione", "Formazione gratuita in orario di lavoro", "Responsabilità nelle catene di subappalto"] },
-    { area: "lavoro", stato: "corso", titolo: "Autorità europea del lavoro",
-      ruolo: "Relatrice ombra · dal 15 settembre",
-      sint: "Un'ELA più forte per far rispettare <mark>i diritti di chi lavora oltre i confini</mark>.",
-      punti: ["Missione EMPL nei centri logistici Amazon in Germania e Polonia", "Più supporto alle ispezioni transfrontaliere"] },
-    { area: "lavoro", stato: "campagna", titolo: "Too Hot to Work",
-      ruolo: "Campagna estiva",
-      sint: "Una direttiva europea sul calore sul lavoro, con <mark>standard minimi vincolanti</mark>.",
-      punti: ["Non solo cantieri e campi: anche magazzini, cucine, fabbriche, scuole", "La salute non può dipendere dal Paese in cui si lavora"] },
+    /* --- CULT --- */
+    { aree: ["giovani"], stato: "approvato", titolo: "Strategia europea per i giovani 2019–2027",
+      ruolo: "Relatrice ombra | Relazione di attuazione",
+      sint: "Per una partecipazione effettiva dei giovani in tutto il ciclo decisionale europeo.",
+      testo: "Chiediamo di mantenere anche dopo il 2027 un quadro europeo stabile, fondato sugli obiettivi Engage, Connect, Empower, e di dare maggiore spazio all'inclusione, al volontariato e al lavoro giovanile. Chiediamo inoltre di applicare sistematicamente lo youth check, per considerare gli effetti delle iniziative europee sulle nuove generazioni, e di aggiornare gli obiettivi per i giovani attraverso processi aperti e inclusivi." },
+    { aree: ["giovani"], stato: "negoziato", titolo: "Erasmus+ 2028–2034",
+      ruolo: "Relatrice ombra | Negoziato",
+      sint: "Per un programma Erasmus+ capace di supportare il diritto alla mobilità e allo studio, più attento alle disuguaglianze strutturali e con maggiori risorse economiche.",
+      testo: "Abbiamo ottenuto un aumento delle risorse per il programma Erasmus+, e abbiamo difeso un programma accessibile a chi incontra maggiori ostacoli a partecipare, per ragioni economiche, sociali o geografiche. Abbiamo lavorato anche perché il volontariato e le attività di solidarietà restino visibili e adeguatamente sostenuti nel nuovo programma. La posizione del Parlamento è ora la base per i negoziati con il Consiglio, che proseguiranno nel 2027 per trasformare le richieste del Parlamento in un accordo." },
+    { aree: ["giovani"], stato: "campagna", titolo: "Erasmus+ sul territorio",
+      ruolo: "Eventi di confronto sul territorio",
+      sint: "Proiezione di “Erasmus a Gaza” a Torino, talk al MI AMI Festival e a Milano con Patrick Zaki.",
+      testo: "Mentre a Bruxelles si negoziava il nuovo Erasmus+, abbiamo portato il confronto tra le persone sul territorio. Con Scomodo ne abbiamo parlato al MI AMI Festival e poi a Milano, insieme a Patrick Zaki, partendo dalla libertà di muoversi e dal diritto allo studio. A Torino abbiamo proiettato “Erasmus a Gaza”, perché quel diritto oggi è negato a chi studia in Palestina. Chiediamo più fondi, borse di studio adeguate e meno barriere economiche, sociali e culturali.",
+      link: "https://www.instagram.com/reel/DYzlu4ANBe6/" },
 
-    { area: "industria", stato: "negoziato", titolo: "Fondo europeo per la competitività",
-      ruolo: "Relatrice ombra · mandato il 25 novembre",
-      sint: "Un Fondo che arrivi anche a <mark>PMI, imprese sociali e cooperative</mark> e sostenga le tecnologie pulite.",
-      punti: ["Ottenuta una condizione sul rispetto dei valori UE nella cooperazione sulla difesa", "Respinta la nostra proposta di escludere le armi letali autonome", "Triloghi nel 2027"] },
-    { area: "industria", stato: "corso", titolo: "Industrial Accelerator Act",
-      ruolo: "Emendamenti",
-      sint: "Aree di accelerazione industriale <mark>costruite insieme ai territori</mark>.",
-      punti: ["Voto in commissione atteso il 14 dicembre (da confermare)", "18 dicembre: tavola rotonda a Milano"] },
-    { area: "industria", stato: "corso", titolo: "Data center",
-      ruolo: "In ITRE con i Verdi/ALE",
-      sint: "Più data center sì, ma <mark>con dati trasparenti</mark> su energia, acqua e impatto sulle comunità.",
-      punti: ["Critiche allo schema europeo di rating sulla sostenibilità", "Coinvolgere le comunità prima di scegliere dove costruire"] },
+    /* --- EMPL --- */
+    { aree: ["lavoro"], stato: "approvato", titolo: "Risoluzione sulle catene di subappalti",
+      ruolo: "Relatrice ombra | Risoluzione",
+      sint: "Nessun lavoratore può rimanere senza tutela dietro una successione di appalti e intermediari.",
+      testo: "Le catene di subappalto troppo lunghe e opache rendono difficile individuare chi sia realmente responsabile delle condizioni di lavoro, favorendo sfruttamento, dumping sociale e deresponsabilizzazione delle imprese. Abbiamo chiesto maggiore trasparenza lungo le filiere, responsabilità delle imprese e strumenti per contrastare il subappalto abusivo, soprattutto nei settori più esposti.",
+      link: "https://www.instagram.com/reel/DUlfSZKjYkF/" },
+    { aree: ["lavoro"], stato: "negoziato", titolo: "Tirocini di qualità",
+      ruolo: "Relatrice ombra | Direttiva in negoziato al trilogo",
+      sint: "Contro i tirocini fittizi, per reali tutele e garanzie di chi svolge un tirocinio.",
+      testo: "Nel 2026 abbiamo seguito i negoziati interistituzionali sulla Direttiva sui tirocini di qualità (Traineeships Directive), partecipando ai triloghi per contrastare i tirocini fittizi, garantire condizioni eque e impedire che gli stagisti diventino manodopera a basso costo. I negoziati restano aperti per la mancanza delle condizioni per raggiungere un accordo.",
+      link: "https://www.instagram.com/reel/Dfj2VGlNSFs/" },
+    { aree: ["lavoro"], stato: "corso", titolo: "Quality Jobs Act",
+      ruolo: "Lettera",
+      sint: "Per una legislazione europea vincolante e ambiziosa, per un lavoro di qualità sotto ogni aspetto.",
+      testo: "Le nostre proposte alla Commissione europea sul Quality Jobs Act sono state incentrate su 4 priorità: regolamentare l'intelligenza artificiale e la gestione algoritmica sul lavoro; proteggere la salute mentale attraverso la prevenzione dei rischi psicosociali, il contrasto alla sorveglianza digitale e il diritto alla disconnessione; accompagnare le transizioni verde e digitale con piani obbligatori, dialogo sociale e formazione gratuita durante l'orario di lavoro; contrastare gli abusi nelle catene di subappalto attraverso responsabilità solidale e maggiore trasparenza." },
+    { aree: ["lavoro", "genere"], stato: "approvato", titolo: "Advancing towards a Care Society",
+      ruolo: "Relatrice ombra | Relazione",
+      sint: "Per il riconoscimento del lavoro di cura come questione collettiva.",
+      testo: "La relazione del Parlamento è stata un passaggio importante per riconoscere il valore sociale ed economico della cura, rafforzare i servizi accessibili e di qualità e superare le disuguaglianze di genere che continuano a caratterizzare la distribuzione del lavoro di cura, retribuito e non retribuito. Riconoscere il valore della cura significa anche garantire migliori condizioni a chi svolge queste professioni e smettere di considerare l'assistenza come una responsabilità privata, anziché una questione collettiva.",
+      link: "https://www.instagram.com/reel/DY2I8HiNZx6/" },
+    { aree: ["lavoro"], stato: "campagna", titolo: "Too Hot to Work",
+      ruolo: "Campagna di ascolto | Lettera",
+      sint: "Proteggere la salute sul posto di lavoro davanti alla crisi climatica.",
+      testo: "Come abbiamo vissuto quest'estate, con la crisi climatica le temperature estreme e le condizioni ambientali sempre più difficili stanno diventando un rischio concreto per milioni di lavoratori. Con Too Hot to Work abbiamo incontrato lavoratori e lavoratrici in tutta Italia, e portato le loro richieste in Europa, chiedendo una direttiva europea sui rischi legati alle condizioni climatiche estreme sul lavoro, con standard minimi vincolanti, valutazioni dei rischi adeguate e misure preventive concrete.",
+      link: "https://www.instagram.com/reels/DbIcpc4tWr6/" },
 
-    { area: "giovani", stato: "negoziato", titolo: "Erasmus+ 2028–2034",
-      ruolo: "Relatrice ombra · 22 ottobre",
-      sint: "<mark>47,4 miliardi di euro</mark> e almeno il 20% dei posti a chi ha minori opportunità.",
-      punti: ["15% del bilancio per giovani e volontariato", "Sostegno calcolato sul costo della vita e dell'alloggio", "Triloghi nel 2027"] },
-    { area: "giovani", stato: "approvato", titolo: "Strategia europea per i giovani",
-      ruolo: "Relatrice ombra · 15 settembre",
-      sint: "<mark>I giovani dentro le decisioni</mark>, dalla scelta delle priorità alla valutazione.",
-      punti: ["Un quadro europeo stabile anche dopo il 2027", "Youth check su tutte le iniziative europee"] },
+    /* --- ITRE --- */
+    { aree: ["industria"], stato: "negoziato", titolo: "Fondo europeo per la competitività (ECF)",
+      ruolo: "Relatrice ombra | Relazione",
+      sint: "Per una politica industriale, di ricerca e innovazione che accompagni la riconversione industriale, l'abbandono dei combustibili fossili, e tuteli il diritto internazionale in ambito di cooperazione.",
+      testo: "L'ECF è il nuovo strumento che riunirà diversi programmi europei di sostegno all'industria, alla ricerca e all'innovazione. Nel negoziato abbiamo difeso un Fondo capace di raggiungere anche PMI, imprese sociali e cooperative, sostenere le tecnologie pulite e accompagnare la riconversione industriale. Nel compromesso parlamentare è stata inserita una condizione sul rispetto dei valori dell'Unione e del diritto internazionale nella cooperazione con Paesi terzi nel settore della difesa, ed è stata riconosciuta la necessità di abbandonare i combustibili fossili." },
+    { aree: ["industria"], stato: "negoziato", titolo: "Industrial Accelerator Act",
+      ruolo: "Relatrice ombra",
+      sint: "Per il coinvolgimento di amministrazioni locali, imprese e comunità locali nella costruzione delle aree di accelerazione industriale.",
+      testo: "Con gli emendamenti all'Industrial Accelerator Act (IAA) abbiamo chiesto che le aree di accelerazione industriale siano costruite insieme ai territori. Le proposte puntano a coinvolgere amministrazioni regionali e locali, imprese, lavoratori, ricerca, formazione ed economia sociale, e a collegare le aree alle strategie regionali e alle comunità già attive." },
+    { aree: ["industria"], stato: "campagna", titolo: "Power to Communities",
+      ruolo: "Eventi di confronto sul territorio",
+      sint: "Per uno sviluppo che non lascia indietro nessuno, costruito insieme.",
+      testo: "Per costruire i piani industriali dei nostri territori a partire dal basso, con il coinvolgimento dell'intera comunità: occasioni di confronto che coinvolgono industria, economia sociale, società benefit, sindacati, società civile, enti di formazione e università, con l'obiettivo di capire insieme come potenziare dal basso il futuro industriale che vogliamo.",
+      link: "https://www.instagram.com/reel/DhGQanzt3D1" },
+    { aree: ["industria"], stato: "campagna", titolo: "Data center",
+      ruolo: "Incontri con comitati e cittadini | Lettere e domande",
+      sint: "Per una strategia europea sullo sviluppo dei data center, che coinvolga le comunità locali e tenga in considerazione gli effetti su energia, consumo d'acqua e salute.",
+      testo: "Chiediamo che la crescita dei data center nell'Unione europea sia accompagnata da trasparenza e da un coinvolgimento effettivo delle comunità e delle autorità locali prima di individuare le aree di accelerazione. La crescita delle infrastrutture digitali deve rispondere a un vero fabbisogno europeo, deve essere accompagnata da dati trasparenti e da attenzione agli effetti su energia, acqua, salute e comunità locali.",
+      link: "https://www.instagram.com/stories/highlights/18099698000672543/" },
 
-    { area: "casa", stato: "contro", titolo: "Relazione sulla crisi abitativa",
-      ruolo: "Plenaria · 10 marzo",
-      sint: "Abbiamo votato contro: <mark>non affrontava speculazione e finanziarizzazione</mark>.",
-      punti: ["Chiediamo più edilizia pubblica e sociale e più tutele per chi è in affitto"] },
-    { area: "casa", stato: "corso", titolo: "Affordable Housing Act",
-      ruolo: "Relatrice ombra per il parere EMPL nel 2027",
-      sint: "Serve un quadro europeo, ma i criteri attuali <mark>ignorano il peso degli affitti</mark>.",
-      punti: ["Proposta della Commissione del 9 settembre", "Nel 2027 portiamo nel dossier la dimensione sociale dell'abitare"] },
-    { area: "casa", stato: "campagna", titolo: "Insieme per il diritto all'abitare",
-      ruolo: "Da febbraio a ottobre",
-      sint: "Dal tour a Torino, Milano e Genova fino a Bruxelles, <mark>con oltre 300 organizzazioni</mark>.",
-      punti: ["Agosto: Appello europeo per il diritto all'abitare", "Ottobre: conferenza stampa con le 326 realtà della Piattaforma", "14–15 ottobre: due giornate al Parlamento con Marie Toussaint e il Commissario Jørgensen"] }
-  ],
+    /* --- CASA --- */
+    { aree: ["casa"], stato: "corso", titolo: "Affordable Housing Act",
+      ruolo: "Relatrice ombra | Parere",
+      sint: "Mettere al centro il diritto alla casa, la tutela degli inquilini e il ruolo delle amministrazioni locali invece di affidare la soluzione della crisi abitativa prevalentemente al mercato e agli investimenti privati.",
+      testo: "Riconosciamo la necessità di un quadro europeo, ma alcuni aspetti fondamentali di questa proposta non sono secondo noi soddisfacenti. Vogliamo portare nel dossier la dimensione sociale dell'abitare: il costo della casa condiziona la possibilità di accettare un lavoro, trasferirsi per studiare o lavorare, costruire una famiglia e vivere autonomamente. Quando una parte sempre maggiore del reddito finisce nell'affitto, il diritto a un lavoro dignitoso non basta più a garantire una vita dignitosa.",
+      link: "https://www.instagram.com/reel/DeJ_PmQtIkp/" },
+    { aree: ["casa"], stato: "campagna", titolo: "Insieme per il diritto all'abitare",
+      ruolo: "Incontri a Milano, Torino e Genova, insieme a Ilaria Salis",
+      sint: "Ascoltare le persone e le comunità che da anni si occupano del diritto alla casa per portare le loro voci e le loro istanze dentro le istituzioni.",
+      testo: "Abbiamo incontrato associazioni, movimenti per la casa, amministratori locali e cittadini che da anni si battono contro il caro affitti e l'emergenza abitativa. Volevamo creare un collegamento concreto tra le lotte territoriali e il lavoro europeo: perché le politiche sulla casa non possono essere scritte senza ascoltare chi ne vive ogni giorno le conseguenze." },
+    { aree: ["casa"], stato: "evento", titolo: "Piattaforma europea per il diritto all'abitare",
+      ruolo: "Conferenza stampa di presentazione",
+      sint: "La piattaforma comune di più di 300 realtà europee per la salvaguardia del diritto all'abitare.",
+      testo: "Centinaia di organizzazioni europee, tra sindacati degli inquilini, associazioni studentesche, movimenti per la casa e organizzazioni sociali, si sono presentate insieme alle istituzioni per chiedere politiche strutturali contro la speculazione, la finanziarizzazione dell'abitare e gli sfratti, e per rilanciare l'edilizia pubblica e sociale." },
 
-  cronologia: [
-    { mese: "Gennaio",   eventi: [["Sgombero di Askatasuna", "[Da completare]"]] },
-    { mese: "Febbraio",  eventi: [["Catene di subappalto", "approvata la risoluzione"], ["Tour sulla casa", "Torino, Milano, Genova"]] },
-    { mese: "Marzo",     eventi: [["Relazione sulla crisi abitativa", "il nostro voto contrario"], ["Referendum e No Kings", "[Da completare]"]] },
-    { mese: "Aprile",    eventi: [["Fondo per la competitività", "al via gli incontri"], ["25 aprile", "[Da completare]"]] },
-    { mese: "Maggio",    eventi: [["Care Society", "approvata la relazione"], ["Elezioni amministrative", "[Da completare]"]] },
-    { mese: "Giugno",    eventi: [["Missione negli Stati Uniti", ""], ["Lettera sul Quality Jobs Act", ""], ["Pride", ""]] },
-    { mese: "Luglio",    eventi: [["Too Hot to Work", "la campagna estiva"]] },
-    { mese: "Agosto",    eventi: [["Appello europeo per il diritto all'abitare", ""]] },
-    { mese: "Settembre", eventi: [["Affordable Housing Act", "la proposta della Commissione"], ["Strategia per i giovani", "approvata"], ["Missione in Libano e Civil Disobedience", ""]] },
-    { mese: "Ottobre",   eventi: [["Due giornate sulla casa al Parlamento", ""], ["Formazione professionale ed Erasmus+", "approvate"]] },
-    { mese: "Novembre",  eventi: [["Fondo per la competitività", "mandato in plenaria"], ["Feminist Futures", ""], ["Sovranità digitale: il caso Autistici/Inventati", ""]] },
-    { mese: "Dicembre",  eventi: [["Industrial Accelerator Act", "voto in commissione"], ["Tavola rotonda a Milano", "comunità di accelerazione industriale"]] }
-  ],
+    /* --- FEMM --- */
+    { aree: ["genere"], stato: "corso", titolo: "My Voice My Choice",
+      ruolo: "Relatrice ombra | Parere sul Fondo sociale europeo",
+      sint: "I fondi europei devono garantire un aborto sicuro e accessibile, ovunque si viva.",
+      testo: "Oltre un milione di persone ha firmato l'iniziativa dei cittadini europei per un aborto sicuro e accessibile in tutta l'Unione. Dopo il voto favorevole del Parlamento, a febbraio la Commissione ha chiarito che gli Stati membri possono usare il Fondo sociale europeo Plus per sostenere l'accesso all'aborto. Non è il nuovo strumento che chiedevamo, ma è un precedente politico importante.<br><br>Abbiamo lavorato perché questa possibilità resti anche dopo il 2027. Come relatrice ombra per i Greens/EFA sul parere della commissione FEMM relativo al Fondo sociale europeo 2028–2034, abbiamo chiesto che le risorse europee possano finanziare servizi di aborto sicuri e accessibili anche per chi arriva da Paesi in cui abortire è illegale.<br><br>Ora la responsabilità passa anche ai governi: a ottobre, in missione a Roma con la rete All of Us, abbiamo visto quanto in Italia l'accesso cambi ancora da una regione all'altra. Per questo chiediamo un Osservatorio europeo sulla salute e i diritti sessuali e riproduttivi, che raccolga dati sull'aborto in ogni Stato membro.",
+      link: "https://www.instagram.com/reel/DVOshzCjao2/" },
+    { aree: ["genere"], stato: "corso", titolo: "Violenza digitale di genere",
+      ruolo: "Relatrice ombra | Relazione",
+      sint: "Affrontare la violenza digitale di genere, perché le piattaforme smettano di arricchirsi sull'odio contro le donne.",
+      testo: "La violenza online ha conseguenze reali e spinge molte donne a lasciare i social e il dibattito pubblico. Con i nostri emendamenti alla relazione sull'uguaglianza di genere e i social media, ancora in discussione in commissione FEMM, chiediamo la rimozione immediata delle immagini intime diffuse senza consenso, deepfake compresi, lo stop ai guadagni sui contenuti misogini, il superamento della pubblicità basata sulla sorveglianza e fondi stabili per i centri antiviolenza. Le piattaforme non possono continuare ad arricchirsi sull'odio contro le donne." },
 
-  priorita: [
-    { t: "Data center", d: "Trasparenza su energia e acqua, e comunità coinvolte prima di decidere." },
-    { t: "Fondo per la competitività", d: "Difendere nei triloghi le garanzie ottenute." },
-    { t: "Erasmus+", d: "Un bilancio ambizioso e accessibile a tutte e tutti." },
-    { t: "Casa", d: "La dimensione sociale dell'abitare nell'Affordable Housing Act." }
-  ],
-
-  cta: [
-    { lab: "Entra nella community", url: "#", pieno: true },
-    { lab: "I prossimi appuntamenti", url: "#", pieno: false }
+    /* --- MISSIONI ED EVENTI --- */
+    { aree: ["genere"], stato: "missione", titolo: "All of Us in Italia",
+      ruolo: "Missione in Italia",
+      sint: "Tre giorni a Roma con eurodeputate progressiste, per approfondire l'accesso al diritto all'aborto nel nostro Paese e incontrare le realtà che quotidianamente si occupano della sua tutela.",
+      testo: "Con la rete All of Us, che unisce eurodeputate di gruppi politici progressisti, siamo state a Roma per capire quanto sia davvero garantito l'aborto in Italia. Istituzioni, personale sanitario e attiviste ci hanno raccontato un accesso che cambia da regione a regione, tra obiezione di coscienza, servizi sottofinanziati e ostacoli amministrativi. Chiediamo un Osservatorio europeo che raccolga dati in ogni Stato membro.",
+      link: "https://www.instagram.com/p/DfFXv1ujcKj/?img_index=1" },
+    { aree: ["genere"], stato: "evento", titolo: "Feminist Futures II",
+      ruolo: "Conferenza al Parlamento europeo · Feminism in the Age of Sexist Algorithms & Tech Giants",
+      sint: "Una giornata di conferenze e workshop organizzata dai Greens/EFA per costruire coalizioni e strategie comuni femministe di fronte all'estrema destra, all'autoritarismo digitale e al contraccolpo fascista e patriarcale.",
+      testo: "L'evento ha portato in Parlamento attiviste, studiose e rappresentanti di movimenti femministi da tutta Europa. Abbiamo parlato di algoritmi e intelligenza artificiale, delle prospettive strategiche dell'attivismo femminista nell'era digitale, e avuto l'occasione di partecipare a workshop interattivi sulla costruzione di strumenti e narrazioni collettive.",
+      link: "https://www.greens-efa.eu/en/article/event/feminism-in-the-age-of-sexist-algorithmstech-giants" },
+    { aree: ["palestina"], stato: "evento", titolo: "Civil Disobedience",
+      ruolo: "Conferenza al Parlamento europeo",
+      sint: "Due giorni di conferenze e approfondimenti sul genocidio in corso in Palestina, per fare rete e continuare a lottare insieme per la Palestina libera.",
+      testo: "Il genocidio in corso in Palestina è tra le pagine più buie della nostra storia come esseri umani. Nonostante le evidenze raccontate in presa diretta H24 su ogni device, sono ancora troppo poche le azioni concrete per porre fine al sionismo e alle sue conseguenze sul popolo palestinese e non solo. Civil Disobedience è stato uno dei tanti tentativi di fare rete tra realtà nazionali e internazionali che, a ogni livello sociale e politico, vogliono collaborare a tale scopo. Ne faremo altri. Non vogliamo smettere di lottare finché la Palestina non sarà libera." },
+    { aree: ["palestina"], stato: "missione", titolo: "Regolamento di blocco e sanzioni statunitensi",
+      ruolo: "Campagna di approfondimento e pressione | Domanda alla Commissione",
+      sint: "Come difendere la sovranità europea di fronte alle sanzioni unilaterali degli Stati Uniti? Rafforzando il Regolamento di blocco, accelerando sull'autonomia digitale europea, sostenendo le persone e le realtà sanzionate.",
+      testo: "A partire dal caso di Autistici/Inventati, insieme a Banca Etica e ad altri colleghi, abbiamo sollevato il tema delle sanzioni unilaterali statunitensi contro giudici, organizzazioni e cittadini europei, che possono portare, senza processo, alla chiusura dei conti correnti, al blocco delle donazioni e all'interruzione delle attività. L'iniziativa chiede alla Commissione europea di intervenire su tre fronti: rafforzare il Regolamento di blocco e chiarire quando e come si applica; accelerare sull'autonomia digitale, a partire dall'euro digitale e da sistemi di pagamento europei; creare punti di contatto a sostegno di persone e organizzazioni sanzionate o esposte a sanzioni secondarie. Al centro c'è una questione politica, non solo tecnica: la difesa della sovranità europea e della libertà di espressione.",
+      link: "https://www.instagram.com/reel/DgN4qEnNwNf/" },
+    { aree: ["palestina"], stato: "missione", titolo: "Netroots Nation 2026",
+      ruolo: "Missione dei Greens/EFA negli Stati Uniti",
+      sint: "Da Washington a New York per confrontarci con chi costruisce alternative alla destra e all'estrema destra, scambiandoci metodi e strategie.",
+      testo: "Con una delegazione dei Greens/EFA siamo stati a Washington, Philadelphia e New York, partecipando a Netroots Nation 2026, uno dei più grandi incontri della politica progressista americana. Abbiamo incontrato attivisti, candidati, amministratori, parlamentari, sindacati e movimenti dal basso, discutendo di community organizing, mobilitazione e campagne digitali. Dalla campagna di Zohran Mamdani all'organizzazione quartiere per quartiere, abbiamo visto che la politica è più forte quando nasce dalle comunità. La destra costruisce reti internazionali: anche noi dobbiamo farlo, e adattare quanto imparato a Bruxelles, in Italia e nei nostri territori." },
+    { aree: ["palestina"], stato: "missione", titolo: "Occhi sul Libano",
+      ruolo: "Missione di Alleanza Verdi Sinistra in Libano",
+      sint: "Nel sud del Libano per conoscere e raccontare gli effetti dei bombardamenti e dell'occupazione israeliana.",
+      testo: "Lottare per la causa palestinese significa anche comprendere ciò che accade in Libano. Con “Occhi sul Libano”, come AVS, siamo stati a Tiro per confrontarci con persone, società civile, istituzioni locali e ONG. Dal 2023 gli attacchi israeliani hanno ucciso quasi 9mila persone e, nelle fasi più acute, costretto oltre un milione a lasciare le proprie case. Abbiamo raccolto racconti di villaggi rasi al suolo, luoghi di culto colpiti e raccolti devastati. Non sono danni collaterali: denunciamo un'occupazione militare e un tentativo di pulizia etnica. L'Europa e la comunità internazionale hanno il dovere di fermare Israele!",
+      link: "https://www.instagram.com/reel/DcwENTroazT/" }
   ]
 };
 
@@ -360,30 +361,18 @@ function filtri() {
 }
 function schede() {
   $("#griglia").innerHTML = DATI.dossier
-    .filter(d => area === "tutti" || d.area === area)
+    .filter(d => area === "tutti" || d.aree.includes(area))
     .map(d => `
       <article class="card">
-        <div class="testa"><span class="area">${DATI.aree[d.area]}</span><span class="tag s-${d.stato}">${DATI.stati[d.stato]}</span></div>
+        <div class="testa"><span class="area">${d.aree.map(a => DATI.aree[a]).join(" · ")}</span><span class="tag s-${d.stato}">${DATI.stati[d.stato]}</span></div>
         <h3>${d.titolo}</h3>
         <p class="ruolo">${d.ruolo}</p>
         <p class="sint">${d.sint}</p>
-        <details><summary>Approfondisci</summary><ul>${d.punti.map(p => `<li>${p}</li>`).join("")}</ul></details>
+        <details><summary>Approfondisci</summary><div class="testo">${d.testo}${d.link ? `<br><a class="link" href="${d.link}" target="_blank" rel="noopener">${d.link.includes("instagram") ? "Guarda su Instagram" : "Scopri di più"} ↗</a>` : ""}</div></details>
       </article>`).join("");
 }
 filtri(); schede();
 
-/* cronologia */
-$("#mesi").innerHTML = DATI.cronologia.map(m => `
-  <div class="mese">
-    <h3>${m.mese}</h3>
-    <ul>${m.eventi.map(([t, d]) => `<li><strong>${t}</strong>${d ? ` <em>— ${d}</em>` : ""}</li>`).join("")}</ul>
-  </div>`).join("");
-
-/* 2027 */
-$("#priorita").innerHTML = DATI.priorita.map((p, i) =>
-  `<div><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${p.t}</h3><p>${p.d}</p></div>`).join("");
-$("#cta").innerHTML = DATI.cta.map(c =>
-  `<a class="btn${c.pieno ? " pieno" : ""}" href="${c.url}">${c.lab}</a>`).join("");
 </script>
 </body>
 </html>
